@@ -126,6 +126,8 @@ data.win.eventdata.commandLine: ntdsutil OR data.win.eventdata.commandLine: ifm
 
 Rules were designed as SIGMA first (for portability/documentation) and ported to Wazuh's native PCRE2 rule engine for local deployment. Each rule went through at least one revision after review — see the "iteration notes" under each.
 
+Published rule files are available in the [Volt Typhoon project directory](https://github.com/Leshan3D/Detection-Engineering-Lifecyle/tree/main/projects/volt-typhoon).
+
 ### 4.1 SIGMA Rules
 
 **Netsh Portproxy C2 Tunneling**
@@ -292,7 +294,7 @@ tags:
 </group>
 ```
 
-*Note: `if_sid 61603` assumes this ID maps to the Sysmon/process-creation base rule in this ruleset — confirm against your own `sysmon` rule group before reuse. Rule 100204's regex has not yet been cross-checked against the raw logged `alerts.json` output from the emulation run in Section 3 — pending validation.*
+*Note: `if_sid 61603` assumes this ID maps to the Sysmon/process-creation base rule in this ruleset — confirm against your own `sysmon` rule group before reuse. For the current validation status of Rule 100204, see Section 7.*
 
 ---
 
@@ -341,7 +343,7 @@ This project walks through a detection engineering lifecycle end to end: emulati
 
 **Open items before these rules should be called production-ready:**
 
-- Rule 100204's regex has not been confirmed against the actual logged `commandLine` field from the NTDSutil emulation run — needs a direct check against `alerts.json`.
+- **Rule 100204:** Unverified for the original lab run. I retired the lab before confirming whether Wazuh rule 100204 fired during the NTDSutil test. I no longer have access to that run’s telemetry.
 - No rule currently checks `ParentImage`/parent-process context, which would materially raise fidelity (e.g. distinguishing admin-driven vs. WMI/PsExec-driven execution).
 - Rule 100203's vendor exclusion list is a starting point, not tuned against real enterprise noise — expect additional false positives in a live fleet.
 - No companion detection for `ntds.dit` exfiltration (file copy/access monitoring) — the current rule covers staging only, not theft.
